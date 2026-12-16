@@ -161,6 +161,80 @@ html{scroll-padding-top:135px}
 @media(max-width:620px){.hero.hero-video-hero{min-height:400px;padding:58px 0 64px}.hero-video-hero p{font-size:16px}.hero-video-hero::after{background:linear-gradient(90deg,rgba(5,18,38,.88),rgba(5,18,38,.60))}.hero-sound-toggle{margin-top:21px}}
 @media(prefers-reduced-motion:reduce){.hero-video-hero .hero-background-video{display:none}.hero.hero-video-hero{background:#071b38 url('assets/cricket-in-indonesia-background-poster.jpg') center/cover no-repeat}}
 </style>
+
+<style id="jpl-hero-layout-fix">
+/* Keep the video hero clean: remove the legacy circular decoration inherited
+   from the older static hero and use one full-width readable overlay instead. */
+.hero.hero-video-hero {
+  min-height: 470px;
+  padding: 86px 0 90px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero.hero-video-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  height: auto;
+  right: 0;
+  bottom: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 18, 38, .88) 0%,
+    rgba(5, 18, 38, .72) 48%,
+    rgba(5, 18, 38, .34) 100%
+  );
+}
+.hero-video-hero .hero-content {
+  width: min(1120px, 90%);
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.hero-video-hero .eyebrow {
+  margin-bottom: 4px;
+}
+.hero-video-hero h1 {
+  max-width: 850px;
+  text-wrap: balance;
+}
+.hero-video-hero p {
+  max-width: 760px;
+  line-height: 1.65;
+}
+.hero-video-hero .hero-meta {
+  max-width: 760px;
+  row-gap: 12px;
+}
+@media (max-width: 620px) {
+  .hero.hero-video-hero {
+    min-height: 430px;
+    padding: 64px 0 68px;
+  }
+  .hero-video-hero .hero-content {
+    width: min(100% - 36px, 560px);
+  }
+  .hero-video-hero h1 {
+    font-size: clamp(38px, 10vw, 54px);
+    line-height: 1.04;
+  }
+  .hero-video-hero p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .hero-video-hero::after {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 18, 38, .90) 0%,
+      rgba(5, 18, 38, .76) 100%
+    );
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="topbar"><div class="wrap"><span>JAKARTA PREMIER LEAGUE · CRICKET COMMUNITY</span><span>CONNECTING CRICKET IN INDONESIA</span></div></div>
